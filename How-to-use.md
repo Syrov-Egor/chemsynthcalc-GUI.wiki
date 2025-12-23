@@ -18,7 +18,7 @@ oxide percent: ['K2O': 14.2807 'La2O3': 49.3949 'TiO2': 36.3244]
 **custom oxide percent:** ['K2O': 15.4014 'La2O3': 53.2713 'TiO': 31.3273]  
 
 ### Balance
-The balance mode is just for balancing reaction. User can specify the balancing algorithm (see [Algorithm]()). For example:
+The balance mode is just for balancing reaction. User can specify the balancing algorithm (see [Algorithm](https://github.com/Syrov-Egor/chemsynthcalc-GUI/wiki/How-to-use/_edit#algorithm)). For example:
 
 Input: BaCO3 + Y2(CO3)3 + CuCO3 + O2 = YBa2Cu3O7 + CO2  
 Output:  
@@ -31,5 +31,20 @@ The masses mode is the default mode for calculation of masses. After running the
 There must be one reactant-product separator; The sets of atoms in the reactant and product (left-right) parts of equation should be equal (in other words, all atoms in the left must appear on the right). If not, ReactantProductDifference error will be raised.
 
 ## Algorithm
+There are 4 algorithms:
+* inv or matrix inverse Thorne algorithm (see [docs](https://syrov-egor.github.io/chemsynthcalc/API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._inv_algorithm) for details)
+* gpinv or general pseudoinverse Risteski algorithm (see [docs](https://syrov-egor.github.io/chemsynthcalc/API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._gpinv_algorithm) for details)
+* ppinv or partial pseudoinverse Risteski algorithm (see [docs](https://syrov-egor.github.io/chemsynthcalc/API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._ppinv_algorithm) for details)
+* comb or combinatorial algorithm (see [docs](https://syrov-egor.github.io/chemsynthcalc/API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._comb_algorithm) for details)
+
+The auto option tries to balance the reaction by sequentially applying methods from inv to ppinv until the reaction is balanced. For most reactions, the auto option is enough.
 
 ## Run modes
+### Balance
+This is designed for the automatic reaction balancing. It is the default mode. For most reactions, the auto balancing option is enough.
+
+### Check
+Check mode is almost the same as force mode, but with mandatory reaction balance checks. Therefore, an unbalanced reaction cannot be calculated.
+
+### Force
+Force mode can be used when user enters coefficients in the reaction string and want masses to be calculated whether the reaction is balanced or not. **This mode does not imply any automatic checking of calculation results. Use it at your own risk!**
