@@ -37,6 +37,8 @@ There are 4 algorithms:
 * ppinv or partial pseudoinverse Risteski algorithm (see [docs](https://syrov-egor.github.io/chemsynthcalc/API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._ppinv_algorithm) for details)
 * comb or combinatorial algorithm (see [docs](https://syrov-egor.github.io/chemsynthcalc/API/#chemsynthcalc.balancing_algos.BalancingAlgorithms._comb_algorithm) for details)
 
+**Important**: The combinatorial algorithm is naive and requires a lot of calculations, therefore it is slow. The web app that works in browser can only support one thread. To gain the speed from multi-threading, please use the desktop app.
+
 The auto option tries to balance the reaction by sequentially applying methods from inv to ppinv until the reaction is balanced. For most reactions, the auto option is enough.
 
 ## Run modes
@@ -48,3 +50,33 @@ Check mode is almost the same as force mode, but with mandatory reaction balance
 
 ### Force
 Force mode can be used when user enters coefficients in the reaction string and want masses to be calculated whether the reaction is balanced or not. **This mode does not imply any automatic checking of calculation results. Use it at your own risk!**
+
+## Target number
+The "target" parameter is the target chemical synthesis substance (i.e., whose mass is known in advance). The target choice is implemented as an integer pointer to formula index in products (right side of equation). Most of the time the target of the synthesis is the first product anyway (which is equal to 0 by default). For example:
+
+Input: Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2  
+Target #: 1 (which is FeO)
+
+Output:  
+...  
+Fe2O3  M = 159.687  g/mol  m = 3.9736  g  
+C      M = 12.011   g/mol  m = 0.2836  g  
+Fe3O4  M = 231.531  g/mol  m = 1.5273  g  
+FeO    M = 71.844   g/mol  m = 1       g  
+Fe     M = 55.845   g/mol  m = 0.7794  g  
+Fe3C   M = 179.546  g/mol  m = 0.1258  g  
+CO     M = 28.01    g/mol  m = 0.3214  g  
+CO2    M = 44.009   g/mol  m = 0.5033  g  
+
+Input: Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2  
+Target #: 3 (which is Fe3C)  
+Output:  
+...  
+Fe2O3  M = 159.687  g/mol  m = 31.5977  g  
+C      M = 12.011   g/mol  m = 2.255    g  
+Fe3O4  M = 231.531  g/mol  m = 12.1451  g  
+FeO    M = 71.844   g/mol  m = 7.9519   g  
+Fe     M = 55.845   g/mol  m = 6.1981   g  
+Fe3C   M = 179.546  g/mol  m = 1        g  
+CO     M = 28.01    g/mol  m = 2.5556   g  
+CO2    M = 44.009   g/mol  m = 4.002    g  
