@@ -18,7 +18,7 @@ oxide percent: ['K2O': 14.2807 'La2O3': 49.3949 'TiO2': 36.3244]
 **custom oxide percent:** ['K2O': 15.4014 'La2O3': 53.2713 'TiO': 31.3273]  
 
 ### Balance
-The balance mode is just for balancing a reaction. The user can specify the balancing algorithm (see [Algorithm](https://github.com/Syrov-Egor/chemsynthcalc-GUI/wiki/How-to-use/#algorithm)). For example:
+The balance mode is just for balancing a reaction. The user can specify the balancing algorithm (see Algorithm). For example:
 
 Input: BaCO3 + Y2(CO3)3 + CuCO3 + O2 = YBa2Cu3O7 + CO2  
 Output:  
