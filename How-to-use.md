@@ -1,9 +1,35 @@
-# How to use chemsynthcalc graphic user interface
+# How to use chemsynthcalc's graphical user interface
 
 Let's say that we need to prepare 3 grams of [YBCO](https://en.wikipedia.org/wiki/Yttrium_barium_copper_oxide) by solid-state synthesis from respective carbonates.
 
-We just need to put a reaction string BaCO3 + Y2(CO3)3 + CuCO3 + O2 = YBa2Cu3O7 + CO2 into the Input field, select target mass to be 3, and click Run. Now we got all the masses! If we click on Details, we can see additional calculation results, like balanced final reaction and normalized final reaction.
+We just need to put a reaction string **BaCO3 + Y2(CO3)3 + CuCO3 + O2 = YBa2Cu3O7 + CO2** into the Input field, select target mass to be 3, and click Run. Now we got all the masses! If we click on Details, we can see additional calculation results, like balanced final reaction and normalized final reaction.
 
 Now, let's review all of the controls one by one.
 
-## 
+## Calculation mode
+### Formula
+The formula mode is for calculating properties of a single formula unit, like Fe2O3. These properties are molar mass, mass percents, atomic percents and oxide percents of elements. The symbols allowed for the input string are: a-z A-Z 0-9 . () {} [] * · • whitespace. Only one adduct (like X*H2O) per formula is allowed. You can put a custom oxide type with // after the formula. For example:
+
+Input: K2La2Ti3O10 // TiO
+
+Output:  
+...  
+oxide percent: ['K2O': 14.2807 'La2O3': 49.3949 'TiO2': 36.3244]  
+**custom oxide percent:** ['K2O': 15.4014 'La2O3': 53.2713 'TiO': 31.3273]  
+
+### Balance
+The balance mode is just for balancing reaction. User can specify the balancing algorithm (see [Algorithm]()). For example:
+
+Input: BaCO3 + Y2(CO3)3 + CuCO3 + O2 = YBa2Cu3O7 + CO2  
+Output:  
+Method: inverse  
+Coefficients: [8 2 12 1 4 26]  
+Final reaction: 8BaCO3+2Y2(CO3)3+12CuCO3+O2=4YBa2Cu3O7+26CO2  
+
+### Masses
+The masses mode is the default mode for calculation of masses. After running the calculation, the user gets a full result table with additional details. The symbols allowed for the input string are: a-z A-Z 0-9 . () [] {} * · • = < - > → ⇄ + whitespace. Other important conditions for calculations are:
+There must be one reactant-product separator; The sets of atoms in the reactant and product (left-right) parts of equation should be equal (in other words, all atoms in the left must appear on the right). If not, ReactantProductDifference error will be raised.
+
+## Algorithm
+
+## Run modes
