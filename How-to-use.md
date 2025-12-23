@@ -80,3 +80,27 @@ Fe     M = 55.845   g/mol  m = 6.1981   g
 Fe3C   M = 179.546  g/mol  m = 1        g  
 CO     M = 28.01    g/mol  m = 2.5556   g  
 CO2    M = 44.009   g/mol  m = 4.002    g  
+
+The target can also be negative (with limiting compound).
+
+## Target mass
+The mass of target compound, the only mass that we know in advance before synthesis (in grams). Cannot be 0 or less.
+
+## Coefs to integers
+Is it required to convert the coefficients to integer values? For example:  
+Input: Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2  
+Coefs to integers: Yes  
+Output: Coefficients: [1954 1854 518 1093 1096 55 901 898] 
+
+Input: Fe2O3+C=Fe3O4+FeO+Fe+Fe3C+CO+CO2  
+Coefs to integers: No  
+Output: Coefficients: [1.416968818 1.3444525018 0.3756345178 0.7926033358 0.7947788252 0.0398839739 0.6533720087 0.6511965192]  
+
+## Output Precision
+Determines how accurately the results will be displayed on the screen (default is 4, like x.yyyy float number).
+
+## Float Tolerance (1e-x)
+Determines the precision with which floating point numbers are compared. In general, this value should almost never be changed. You can change this value in case of the reaction with non-integer coefficients, which should be balanced, is not balanced. Default is 8 (meaning that coefs should be equal within 0.00000001 tolerance).
+
+## Max coefficient
+Only used for the combinatorial algorithm. The algorithm searches for a solution up to and including the maximum coefficient, which means that if the solution contains a higher coefficient, no solution will be found. For most non-trivial reactions, 15 is already a very large coefficient, and searching up to 15 can take up to 10 minutes or more on powerful CPUs. It is not recommended to increase this value (unless you are sure that a solution will be found up to the nth coefficient and are willing to wait).
